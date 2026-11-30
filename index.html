@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetGuard Agentic Web — Open IT &amp; Network Operations Workbench</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <h1>NetGuard Agentic Web</h1>
+        <span id="workspace-version" class="version-pill">Loading workspace…</span>
+      </div>
+      <p>
+        Open, client-side multi-agent IT &amp; Network Operations Workbench. Plan IPv4/CIDR subnets, assemble verified Red Hat Linux (RH124) &amp; network diagnostic runbooks, and publish auditable Change Tickets — manually or via the embedded 4-agent Open Agentic Web runtime.
+      </p>
+      <div class="spec-pills">
+        <a class="spec-pill" href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+        <a class="spec-pill" href="./netguard_ops.network.json" target="_blank" rel="noopener">netguard_ops.network.json</a>
+        <a class="spec-pill" href="./.well-known/nsdeploy.json" target="_blank" rel="noopener">.well-known/nsdeploy.json</a>
+        <a class="spec-pill" href="./links.json" target="_blank" rel="noopener">links.json</a>
+        <span class="spec-pill">100% Static · Zero Backend · BYOK</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="workbench-grid">
+      <!-- 1. IPv4 / CIDR Subnet Architect -->
+      <section class="panel" aria-labelledby="subnet-heading">
+        <h2 id="subnet-heading">1. IPv4 / CIDR Subnet Planner</h2>
+        <p class="panel-sub">Calculate exact network ranges, masks, and usable hosts, or ask <code>subnet_architect</code> in the assistant below.</p>
+        <form id="subnet-form" class="form-grid">
+          <div class="field">
+            <label for="cidr-input">CIDR Block</label>
+            <input id="cidr-input" type="text" placeholder="192.168.20.0/26" required />
+          </div>
+          <div class="field">
+            <label for="label-input">Subnet / VLAN Label</label>
+            <input id="label-input" type="text" placeholder="CCTV / IP Cameras" required />
+          </div>
+          <div class="field">
+            <label for="vlan-input">VLAN ID</label>
+            <input id="vlan-input" type="number" min="1" max="4094" placeholder="20" />
+          </div>
+          <button type="submit" class="btn-primary">+ Plan</button>
+        </form>
+        <p id="subnet-feedback" class="form-feedback" role="status"></p>
+        <div id="subnet-list" class="list-stack"></div>
+      </section>
+
+      <!-- 2. Active Incident Runbook & Change Ticket Publisher -->
+      <section class="panel" aria-labelledby="runbook-heading">
+        <h2 id="runbook-heading">2. Active Runbook &amp; Change Tickets</h2>
+        <p class="panel-sub">Track verified diagnostic steps and publish an auditable, timestamped Change Ticket (exportable as Markdown).</p>
+        <div id="runbook-list" class="list-stack"></div>
+
+        <hr style="border:none;border-top:1px solid #e2e8f0;margin:20px 0;" />
+
+        <h3 style="margin:0 0 8px;font-size:1rem;">Publish Auditable Change Ticket</h3>
+        <form id="ticket-form" class="form-stack">
+          <div class="field">
+            <label for="engineer-input">Engineer Name</label>
+            <input id="engineer-input" type="text" placeholder="Simón Sierra Marín" required />
+          </div>
+          <div class="field">
+            <label for="summary-input">Change Summary</label>
+            <input id="summary-input" type="text" placeholder="Segment CCTV VLAN 20 and audit DNS/firewalld rules" required />
+          </div>
+          <div class="field">
+            <label for="risk-input">Risk Level</label>
+            <select id="risk-input">
+              <option value="low">Low Risk</option>
+              <option value="medium" selected>Medium Risk</option>
+              <option value="high">High Risk</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary">Publish Change Ticket</button>
+        </form>
+        <p id="ticket-feedback" class="form-feedback" role="status"></p>
+
+        <h3 style="margin:18px 0 8px;font-size:1rem;">Published Tickets</h3>
+        <div id="ticket-list" class="list-stack"></div>
+      </section>
+    </div>
+
+    <!-- 3. Verified Diagnostic Playbooks Catalog -->
+    <section class="panel panel-full" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">3. Verified Linux (Red Hat RH124) &amp; Network Playbook Catalog</h2>
+      <p class="panel-sub">Every playbook includes read/verify commands and a rollback step. Add them manually or ask <code>linux_firewall_specialist</code>.</p>
+      <div id="category-filters" class="filter-row" role="group" aria-label="Filter playbooks by category">
+        <button type="button" class="filter-btn active" data-cat="All">All</button>
+        <button type="button" class="filter-btn" data-cat="Networking">Networking</button>
+        <button type="button" class="filter-btn" data-cat="Red Hat Linux">Red Hat Linux</button>
+        <button type="button" class="filter-btn" data-cat="Security & VPN">Security &amp; VPN</button>
+        <button type="button" class="filter-btn" data-cat="Windows Server">Windows Server</button>
+        <button type="button" class="filter-btn" data-cat="Physical & IoT Net">Physical &amp; IoT Net</button>
+      </div>
+      <div id="playbook-catalog" class="catalog-grid"></div>
+    </section>
+
+    <!-- 4. Embedded Open Agentic Web Multi-Agent Assistant -->
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask NetGuard Multi-Agent Assistant</h2>
+      <p>Coordinate across 4 specialized browser agents (<code>netguard_coordinator</code>, <code>subnet_architect</code>, <code>linux_firewall_specialist</code>, and <code>incident_change_manager</code>) wired directly to this workbench's state and tools.</p>
+      <p class="assistant-note">Your messages and this page's data go only to the LLM provider you configure in AI model settings below (BYOK). Irreversible Change Ticket publications always open a browser confirmation dialog before running.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the workbench directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

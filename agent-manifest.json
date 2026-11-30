@@ -1,0 +1,83 @@
+{
+  "brand": "NetGuard Agentic Web",
+  "networks": [
+    {
+      "name": "netguard_ops",
+      "front_man": "netguard_coordinator",
+      "hocon": "./netguard_ops.network.json",
+      "description": "Plan IPv4/CIDR subnets, assemble verified Red Hat Linux and network diagnostic runbooks, and publish auditable change tickets directly in your browser.",
+      "tags": [
+        "agentified-website",
+        "networking",
+        "linux",
+        "devops",
+        "it-support"
+      ],
+      "sample_queries": [
+        "What Linux, DNS, and network diagnostic playbooks are available in NetGuard?",
+        "Plan a /26 subnet inside 192.168.10.0/26 labeled Office Wi-Fi VLAN and add the DNS resolution playbook to my runbook.",
+        "Publish a medium-risk change ticket for my current runbook under engineer name Simon Sierra.",
+        "Can you SSH directly into my router or execute commands on my live production server?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local multi-agent network and page-local workbench actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "netguard_ops",
+    "front_man": "netguard_coordinator",
+    "available": false,
+    "reason": "This is a static Open Agentic Web bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "netguard_ops",
+        "front_man": "netguard_coordinator",
+        "aliases": [
+          "netguard_ops",
+          "netguard_coordinator"
+        ],
+        "url": "netguard_ops"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workspace_state",
+      "plan_subnet",
+      "add_runbook_step",
+      "remove_runbook_item",
+      "publish_change_ticket"
+    ]
+  }
+}
