@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "netguard_ops"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
