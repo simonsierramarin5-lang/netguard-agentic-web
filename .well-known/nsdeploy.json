@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "netguard_ops",
+      "front_man": "netguard_coordinator",
+      "aliases": [
+        "netguard_ops",
+        "netguard_coordinator"
+      ],
+      "url": "netguard_ops"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
